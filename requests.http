@@ -1,0 +1,91 @@
+### API Test file cho extension "REST Client" trên VS Code
+### Cài extension "REST Client" (mặc định nếu bạn thích test nhanh bằng code)
+
+@baseUrl = http://localhost:3000/api
+### Thay thế token của bạn sau khi đăng nhập thành công vào biến này
+@token = Dán_JWT_Token_Của_Bạn_Vào_Đây
+
+---
+
+### 1. KIỂM TRA GET USER
+GET {{baseUrl}}/users
+
+---
+
+### 2. ĐĂNG KÝ USER MỚI
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+    "username": "testuser1",
+    "email": "testuser1@example.com",
+    "password": "password123",
+    "full_name": "Test User",
+    "phone_number": "0987654321"
+}
+
+---
+
+### 3. ĐĂNG NHẬP (Lấy JWT)
+# Mở response, copy chuỗi "token" và dán vào dòng @token bên trên
+POST {{baseUrl}}/users/login
+Content-Type: application/json
+
+{
+    "email": "testuser1@example.com",
+    "password": "password123"
+}
+
+---
+
+### 4. XEM DANH SÁCH BÀI ĐĂNG THUÊ NHÀ (CRUD - GET)
+GET {{baseUrl}}/houses
+
+---
+
+### 5. TẠO BÀI ĐĂNG THUÊ NHÀ MỚI (CRUD - POST)
+# YÊU CẦU: Phải có Token ở Header
+POST {{baseUrl}}/houses
+Content-Type: application/json
+x-auth-token: {{token}}
+
+{
+    "host_id": 1,
+    "title": "Chung cư mini Cầu Diễn cao cấp",
+    "description": "Phòng trọ mới xây, có thang máy, bảo vệ 24/7. Cực gần đại học Công Nghiệp.",
+    "price_per_night": 2500000,
+    "address": "Phố Kiều Mai, Phúc Diễn",
+    "city": "Bắc Từ Liêm",
+    "country": "Vietnam",
+    "max_guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "latitude": 21.045058,
+    "longitude": 105.748366
+}
+
+---
+
+### 6. CẬP NHẬT BÀI ĐĂNG TỒN TẠI (CRUD - PUT)
+# Thay số 1 bằng ID của bài đăng vừa tạo
+PUT {{baseUrl}}/houses/1
+Content-Type: application/json
+x-auth-token: {{token}}
+
+{
+    "title": "Căn hộ cao cấp Vincom (Đã sửa giá)",
+    "description": "Căn hộ 2 phòng ngủ view toàn thành phố",
+    "price_per_night": 1200000,
+    "address": "123 Đường ABC",
+    "city": "Ho Chi Minh",
+    "country": "Vietnam",
+    "max_guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 2
+}
+
+---
+
+### 7. KIỂM TRA UPLOAD ẢNH (Dùng curl hoặc Postman cho upload file)
+# Với file test.http này, việc test upload binary file hơi phức tạp. 
+# Bạn nên dùng Postman hoặc file demo.html để test Upload Ảnh.
